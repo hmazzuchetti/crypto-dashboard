@@ -2,6 +2,7 @@ import React from 'react';
 import { CurrencyPair } from '@crypto-dashboard/shared-types';
 import { useSSE } from './hooks/useSSE';
 import { useDashboardStore } from './stores/dashboard-store';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { DashboardLayout } from './components/templates/DashboardLayout';
 import { Header } from './components/organisms/Header';
 import { PriceCard } from './components/molecules/PriceCard';
@@ -18,7 +19,8 @@ export const App: React.FC = () => {
   const clientStatus = useDashboardStore((s) => s.clientStatus);
 
   return (
-    <DashboardLayout>
+    <ErrorBoundary>
+      <DashboardLayout>
       <Header />
 
       <main style={{ padding: '24px', flex: 1 }}>
@@ -75,6 +77,7 @@ export const App: React.FC = () => {
           ))}
         </div>
       </main>
-    </DashboardLayout>
+      </DashboardLayout>
+    </ErrorBoundary>
   );
 };
