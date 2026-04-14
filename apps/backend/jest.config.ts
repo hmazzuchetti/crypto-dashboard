@@ -5,17 +5,20 @@ const config: Config = {
   rootDir: '.',
   testRegex: '.*\\.spec\\.ts$',
   transform: {
-    '^.+\\.(t|j)s$': 'ts-jest',
+    '^.+\\.(t|j)s$': [
+      'ts-jest',
+      {
+        tsconfig: '<rootDir>/tsconfig.spec.json',
+      },
+    ],
   },
   collectCoverageFrom: ['src/**/*.(t|j)s', '!src/main.ts'],
   coverageDirectory: './coverage',
   testEnvironment: 'node',
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
+    '^@crypto-dashboard/shared-types$': '<rootDir>/../../packages/shared-types/src/index.ts',
   },
-  transformIgnorePatterns: [
-    'node_modules/(?!.*\\.mjs$|@crypto-dashboard)',
-  ],
 };
 
 export default config;

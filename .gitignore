@@ -10,3 +10,4 @@ playwright-report/
 videos/
 *.webm
 *.mp4
+*.db
