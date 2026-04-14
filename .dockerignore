@@ -1,0 +1,14 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+.env
+.env.local
+coverage
+test-results
+playwright-report
+*.db
+*.webm
+*.mp4
+.git
+screenshots
